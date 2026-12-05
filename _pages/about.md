@@ -24,10 +24,8 @@ latest_posts:
   limit: 3
 ---
 
-I'm **Sahil Shaikh**, a software engineer with 1.5+ years of experience building backend systems, CRM software, mobile applications, and real-time applications. I work mostly with Node.js, React, React Native, PHP, and SQL/NoSQL databases.
+I'm **Sahil Shaikh**, a software engineer with 1.5+ years of experience building web apps, mobile apps, backend systems, and real-time applications. I've worked across nearly every layer of the stack, and I'm still hungry to learn more and understand development more deeply.
 
-I'm currently a Full Stack Developer at **Trunetic Infotech**, where I designed a multi-role RBAC architecture with Redis-backed token rotation, built a real-time chat and tracking pipeline, and architected a modular transport backend with 25+ REST endpoints. Before that, I was a Software Engineer at **Aalzatech Software Solutions**, working on lead scoring and multi-tenant inventory management systems.
+I work mostly with Node.js, React, React Native, PHP, and SQL/NoSQL databases. I enjoy digging into how different systems work and how they flow end to end — that curiosity is what pulled me into open source. I've contributed to projects like the V8 engine, Appwrite, and LocalSend, and I like understanding systems from the inside out.
 
-I hold a BSc from **Mumbai University** and have contributed to open source projects including the V8 engine, Appwrite, and LocalSend.
-
-Check out my [CV](/cv/) for the full details, browse my [projects](/projects/), or read my [blog](/blog/) — it also syncs stories from [Medium](https://medium.com/@sahils0) automatically.
+I'm a self-taught developer, and I graduated in Chemistry from Mumbai University. Outside of code, I'm an avid book reader, love to understand human behaviour and psychology and I love learning about all kinds of things, including trading.

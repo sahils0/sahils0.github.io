@@ -15,23 +15,45 @@ cv:
 
   sections:
     Skills:
-      - name: Languages
-        keywords: [JavaScript, TypeScript, PHP, Python, Java]
+      - name: Programming Languages
+        keywords: [JavaScript, TypeScript, PHP, Python, Java, C++, SQL]
       - name: Frameworks & Libraries
-        keywords: [React, Angular, Next.js, Node.js, Laravel]
+        keywords: [React, React Native, Angular, Next.js, Node.js, Spring Boot, Laravel, jQuery, Bootstrap, Tailwind CSS]
       - name: Databases
         keywords: [MySQL, PostgreSQL, MongoDB]
+      - name: Web Technologies
+        keywords: [HTML, CSS, Ajax]
       - name: DevOps & Tools
         keywords: [Git, Docker, Linux, CI/CD, Vercel, Postman, Swagger]
       - name: Concepts
-        keywords: [Data Structures & Algorithms, Object-Oriented Programming, REST API Design, System Design, Authentication & Authorization]
+        keywords:
+          [
+            Web Development,
+            Backend Development,
+            Software Development,
+            Programming,
+            Data Structures & Algorithms,
+            Object-Oriented Programming,
+            REST API Design,
+            RESTful Web Services,
+            System Design,
+            Authentication & Authorization,
+          ]
+
+    Languages:
+      - name: English
+        summary: Proficient
+      - name: Hindi
+        summary: Proficient
+      - name: Marathi
+        summary: Proficient
 
     Experience:
       - company: Trunetic Infotech
         position: Full Stack Developer
         location: Thane, Mumbai
         start_date: 2025-11
-        end_date: present
+        end_date: 2026-11
         highlights:
           - Engineered a secure multi-role RBAC architecture and implemented Redis-backed token rotation for the CRM, reducing redundant API calls by 80% and preventing session hijacking.
           - Built a real-time group chat and tracking pipeline using data payload structuring and streamlined state management, slashing message fetch latency from 6 seconds to under 1 second.
