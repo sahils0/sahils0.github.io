@@ -1,0 +1,328 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="msvalidate.01" content="D8749F3271E95AA583D320F5A4742279"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Candidate Sourcing &amp; Outreach Platform | Sahil Shaikh </title> <meta name="author" content="Sahil Shaikh"> <meta name="description" content="Desktop recruiting platform for discovering medical candidates, verifying contacts, and running outreach workflows"> <meta name="keywords" content="Sahil Shaikh, software engineer, full stack developer, backend engineer, Node.js, React, React Native, PHP, CRM, real-time applications"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%92%BB&lt;/text&gt;&lt;/svg&gt;"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=62a86cecabcb28e3fc4e3aef0be20850"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://sahils0.github.io/projects/candidate-sourcing-platform/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Sahil Shaikh </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/books/">bookshelf </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Candidate Sourcing &amp; Outreach Platform</h1> <p class="post-description">Desktop recruiting platform for discovering medical candidates, verifying contacts, and running outreach workflows</p> </header> <article> <p>A desktop recruiting platform built for healthcare staffing teams to discover relevant candidates, verify their contact details, and manage outreach from a shared database. The system combines an embedded browser scraping engine, verification workflows, recruiter collaboration features, and messaging/export tooling in one Electron + Next.js application.</p> <h2 id="problem-it-solved">Problem it solved</h2> <ul> <li>Recruiters manually searched Google/LinkedIn for role + city combinations and copied profiles into spreadsheets.</li> <li>LinkedIn profiles rarely exposed reliable personal contact details, forcing slow manual lookup.</li> <li>Same-name candidates created high wrong-contact risk (wrong person = wasted outreach/compliance risk).</li> <li>Outreach, deduplication, and team visibility were fragmented across tools.</li> </ul> <h2 id="core-capabilities">Core capabilities</h2> <ul> <li> <strong>Candidate discovery (Google X-ray + LinkedIn)</strong> <ul> <li>Role/city/area-based search planning with resume-able runs</li> <li>LinkedIn profile extraction and US-location filtering</li> <li>Open-to-work signal capture</li> </ul> </li> <li> <strong>Contact verification</strong> <ul> <li>Spokeo-based verification flow that confirms identity by matching LinkedIn profile before storing contacts</li> <li>Best-email/phone selection and reason tracking for “not found” cases</li> </ul> </li> <li> <strong>Shared candidate CRM</strong> <ul> <li>Search/filter/sort candidates, dedupe by contact signals, merge records</li> <li>Recruiter ownership/scoping and do-not-contact handling</li> </ul> </li> <li> <strong>Outreach workflows</strong> <ul> <li>Email (Gmail/Outlook OAuth) + SMS (Twilio) sending</li> <li>Templates, placeholders, queued delivery, retries, automations</li> </ul> </li> <li> <strong>Operations tooling</strong> <ul> <li>Excel/CSV/PDF/JSON exports</li> <li>API keys + HTTP endpoints for automation</li> <li>Analytics/settings/admin management</li> </ul> </li> </ul> <h2 id="in-depth-implementation">In-depth implementation</h2> <h3 id="1-desktop-architecture-electron--nextjs">1) Desktop architecture (Electron + Next.js)</h3> <ul> <li>Built as an <strong>Electron desktop app</strong> hosting a local Next.js (App Router) application.</li> <li>Main process responsibilities: <ul> <li>start/manage the Next.js server process</li> <li>expose a loopback control channel for scrape operations</li> <li>manage secure IPC handlers and PDF printing</li> </ul> </li> <li>Preload bridge exposed a typed <code class="language-plaintext highlighter-rouge">window.desktop</code> API for browser control, scrape runs, history, and desktop-only actions.</li> <li>This gave a web-style UI with native desktop capabilities needed for scraping and local workflows.</li> </ul> <h3 id="2-embedded-browser-scraping-engine">2) Embedded browser scraping engine</h3> <ul> <li>Implemented a custom scraping engine using Electron <code class="language-plaintext highlighter-rouge">WebContentsView</code> (separate persistent partition).</li> <li>Added a visible browser surface for user actions (sign-in/CAPTCHA) plus hidden windows for background extraction.</li> <li>Built a stateful scrape run pipeline: <ol> <li>generate Google X-ray queries (role + place variants, open-to-work variants)</li> <li>scan Google results and extract candidate cards</li> <li>resolve/normalize LinkedIn profile URLs</li> <li>open LinkedIn profiles (hidden) when location is unclear</li> <li>verify contacts (Spokeo) and persist progress</li> </ol> </li> <li>Included protections/safety behaviors: <ul> <li>detects Google bot-check / off-target results and stops safely</li> <li>randomized pacing/delays and per-run progress persistence</li> <li>resume behavior for repeated searches</li> <li>avoids guessing ambiguous locations (marks unknown rather than wrong)</li> </ul> </li> </ul> <h3 id="3-candidate-parsing-and-location-intelligence">3) Candidate parsing and location intelligence</h3> <ul> <li>Wrote dedicated parsing/matching helpers for: <ul> <li>LinkedIn URL normalization and person-name extraction</li> <li>US location parsing and state/city matching</li> <li>handling ambiguous cases (e.g., state/country name collisions, metro aliases, truncated snippets)</li> </ul> </li> <li>Location verdict logic classified profiles as keep / foreign / elsewhere / unknown.</li> <li>“Unknown” profiles were handled conservatively to protect data quality.</li> </ul> <h3 id="4-contact-verification-identity-first">4) Contact verification (identity-first)</h3> <ul> <li>Implemented Spokeo verification as an identity-matching problem, not just name lookup.</li> <li>Verification flow: <ul> <li>derive searchable person name (including LinkedIn slug fallback when last name hidden)</li> <li>query Spokeo by narrowing strategy (city+state → state → broad)</li> <li>parse candidate profiles and compare against target LinkedIn URL</li> <li>accept contact details only when profile evidence matches the same LinkedIn identity</li> </ul> </li> <li>Captured structured “not found” reasons (no profiles, no match, throttled/unread pages, etc.) for transparency.</li> <li>Ranked/stored best emails/phones (including best-match signals) for outreach usability.</li> </ul> <h3 id="5-data-model-and-persistence-postgresql">5) Data model and persistence (PostgreSQL)</h3> <ul> <li>Used a <strong>PostgreSQL</strong>-backed schema (with local/embedded + shared DB support modes in the app architecture).</li> <li>Modeled core entities: <ul> <li>users/sessions/roles and permissions</li> <li>candidates, candidate aliases, emails, phones, owners</li> <li>message templates, automations, message outbox/history</li> <li>OAuth states/mail accounts/integration settings/api keys</li> </ul> </li> <li>Implemented dedupe/merge logic: <ul> <li>merge duplicate candidates while preserving emails/phones/owners/history</li> <li>store merged LinkedIn aliases so future scrapes map to the canonical record</li> </ul> </li> <li>Added recruiter ownership scoping so recruiters see/manage their own pipeline where required.</li> </ul> <h3 id="6-messaging-system-emailsms-with-outbox-delivery">6) Messaging system (email/SMS) with outbox delivery</h3> <ul> <li>Built unified outreach flows for email and SMS with template placeholders.</li> <li>Email: <ul> <li>OAuth-based Gmail/Microsoft account connection</li> <li>token refresh/storage and send APIs (provider-specific handling)</li> </ul> </li> <li>SMS: <ul> <li>Twilio integration with phone normalization/validation</li> </ul> </li> <li>Delivery architecture: <ul> <li>queued messages (outbox) with send statuses (<code class="language-plaintext highlighter-rouge">queued/sending/sent/failed</code>)</li> <li>retry support and background processing loop</li> <li>idempotency-minded safeguards for automation-triggered sends</li> </ul> </li> <li>Added automations to message newly verified candidates based on rules/templates.</li> </ul> <h3 id="7-api-exports-and-admin-tooling">7) API, exports, and admin tooling</h3> <ul> <li>Exposed authenticated API endpoints (API key based) for starting scrape runs and pulling candidate/profile data.</li> <li>Built export system (CSV/Excel/PDF/JSON) for selected or filtered candidates/search results.</li> <li>Admin/settings features included role-based team management, integration configuration, key management, and operational visibility.</li> </ul> <h2 id="tech-stack">Tech stack</h2> <ul> <li> <strong>Desktop:</strong> Electron (main/preload/IPC), embedded browser (<code class="language-plaintext highlighter-rouge">WebContentsView</code>)</li> <li> <strong>Frontend:</strong> Next.js, React, TypeScript, Tailwind CSS</li> <li> <strong>Backend:</strong> Next.js server actions / API routes</li> <li> <strong>Database:</strong> PostgreSQL (shared/local modes), SQL migrations</li> <li> <strong>Integrations:</strong> Google/LinkedIn/Spokeo scraping flows, Gmail/Microsoft OAuth, Twilio</li> <li> <strong>Auth/Security:</strong> session auth, role permissions, encrypted secrets/tokens (app-level), API keys</li> </ul> <h2 id="engineering-highlights">Engineering highlights</h2> <ul> <li>Identity-safe enrichment: contacts are stored only after LinkedIn-profile-backed verification.</li> <li>Scraper resilience with conservative accuracy (fail/skip instead of guessing wrong person).</li> <li>End-to-end workflow in one system: discovery → verification → CRM → outreach → reporting.</li> <li>Desktop-native scraping + web-app UX in a single product architecture.</li> </ul> </article> </div> </div> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Sahil Shaikh, Software Engineer.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-bookshelf",
+          title: "bookshelf",
+          description: "Books I have read, am reading, or plan to read.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/books/";
+          },
+        },{id: "post-patience-is-the-key-we-must-master",
+        
+          title: 'Patience is the key we must master! <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/patience-is-the-key-we-must-master-9684c31ac714?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-git-commands-you-should-absolutely-know-about",
+        
+          title: 'Git Commands You Should Absolutely Know About! <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/git-commands-you-should-absolutely-know-about-7e1c4bb8293d?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-best-mcps-for-opencode-cli",
+        
+          title: 'Best MCPs for Opencode Cli <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/best-mcps-for-opencode-cli-e890ebe8b64a?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-my-experience-with-neovim-and-shortcuts",
+        
+          title: 'My Experience with NeoVim and shortcuts <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/my-experience-with-neovim-and-shortcuts-6899bff4acab?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-what-is-caching",
+        
+          title: 'What is caching? <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/what-is-caching-36d36c650a1c?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "books-the-silent-patient",
+          title: 'The Silent Patient',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-silent-patient/";
+            },},{id: "books-verity",
+          title: 'Verity',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/verity/";
+            },},{id: "books-atomic-habits-an-easy-amp-proven-way-to-build-good-habits-amp-break-bad-ones",
+          title: 'Atomic Habits: An Easy &amp;amp; Proven Way to Build Good Habits &amp;amp; Break...',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/atomic-habits/";
+            },},{id: "books-how-to-make-money-with-breakout-trading",
+          title: 'How to Make Money With Breakout Trading',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/breakout-trading/";
+            },},{id: "books-the-subtle-art-of-intraday-trading",
+          title: 'The Subtle Art of Intraday Trading',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/intraday-trading/";
+            },},{id: "books-how-to-train-your-mind-exploring-the-productivity-benefits-of-meditation",
+          title: 'How to Train Your Mind: Exploring the Productivity Benefits of Meditation',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/how-to-train-your-mind/";
+            },},{id: "books-how-to-win-friends-amp-influence-people",
+          title: 'How to Win Friends &amp;amp; Influence People',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/how-to-win-friends-and-influence-people/";
+            },},{id: "books-thinking-fast-and-slow",
+          title: 'Thinking, Fast and Slow',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/thinking-fast-and-slow/";
+            },},{id: "books-dark-matter",
+          title: 'Dark Matter',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/dark-matter/";
+            },},{id: "books-his-amp-hers",
+          title: 'His &amp;amp; Hers',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/his-and-hers/";
+            },},{id: "books-rich-dad-poor-dad",
+          title: 'Rich Dad Poor Dad',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/rich-dad-poor-dad/";
+            },},{id: "books-the-secret",
+          title: 'The Secret',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-secret/";
+            },},{id: "books-the-subtle-art-of-not-giving-a-f-ck",
+          title: 'The Subtle Art of Not Giving a F*ck',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-subtle-art-of-not-giving-a-fck/";
+            },},{id: "books-all-systems-red-the-murderbot-diaries-1",
+          title: 'All Systems Red (The Murderbot Diaries, #1)',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/all-systems-red/";
+            },},{id: "books-the-power-of-patience-how-this-old-fashioned-virtue-can-improve-your-life",
+          title: 'The Power of Patience: How This Old-Fashioned Virtue Can Improve Your Life',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-power-of-patience/";
+            },},{id: "projects-call-audio-editor",
+          title: 'Call Audio Editor',
+          description: "Desktop-style waveform audio editor for call recordings with timestamp-safe edits, fast exports, and QA tracking",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/call-audio-editor/";
+            },},{id: "projects-call-monitor-ai",
+          title: 'Call Monitor AI',
+          description: "Desktop call QA platform for transcription, compliance scoring, analytics, and transcript-synced audio editing",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/call-monitor-ai/";
+            },},{id: "projects-candidate-sourcing-amp-outreach-platform",
+          title: 'Candidate Sourcing &amp;amp; Outreach Platform',
+          description: "Desktop recruiting platform for discovering medical candidates, verifying contacts, and running outreach workflows",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/candidate-sourcing-platform/";
+            },},{id: "projects-collabpad",
+          title: 'CollabPad',
+          description: "Real-time collaborative code editor with CRDT sync, live cursors, role-based access, and persistent rooms",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/collabpad/";
+            },},{id: "projects-seo-platform",
+          title: 'SEO Platform',
+          description: "All-in-one SEO platform for technical audits, rank tracking, keyword research, content optimization, and reporting",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/seo-platform/";
+            },},{id: "projects-shockwake-log-swl",
+          title: 'Shockwake Log (swl)',
+          description: "C++17 real-time log anomaly detection tool that captures incident context, writes reports, and sends webhook alerts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/shockwake-log/";
+            },},{id: "projects-social-post-studio",
+          title: 'Social Post Studio',
+          description: "AI-powered social media design, scheduling, publishing, and engagement analytics platform",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/social-post-studio/";
+            },},{id: "projects-streampulse",
+          title: 'StreamPulse',
+          description: "Real-time URL and API health monitoring platform with async pipelines, time-series analytics, and live alerts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/streampulse/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/sahil_shaikh_cv.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%73%68%61%69%6B%68%73%61%68%69%6C%34%38%38%33@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/shaikhsahil1", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/sahils0", "_blank");
+        },
+      },{
+        id: 'social-medium',
+        title: 'Medium',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://medium.com/@sahils0", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/Shaikh_sahil1", "_blank");
+        },
+      },{
+        id: 'social-commudle',
+        title: 'Commudle',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.commudle.com/users/Sahils0", "_blank");
+        },
+      },{
+        id: 'social-luma',
+        title: 'Luma',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://luma.com/user/sahils", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

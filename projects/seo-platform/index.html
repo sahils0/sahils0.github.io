@@ -1,0 +1,328 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="msvalidate.01" content="D8749F3271E95AA583D320F5A4742279"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> SEO Platform | Sahil Shaikh </title> <meta name="author" content="Sahil Shaikh"> <meta name="description" content="All-in-one SEO platform for technical audits, rank tracking, keyword research, content optimization, and reporting"> <meta name="keywords" content="Sahil Shaikh, software engineer, full stack developer, backend engineer, Node.js, React, React Native, PHP, CRM, real-time applications"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%92%BB&lt;/text&gt;&lt;/svg&gt;"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=62a86cecabcb28e3fc4e3aef0be20850"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://sahils0.github.io/projects/seo-platform/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Sahil Shaikh </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/books/">bookshelf </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">SEO Platform</h1> <p class="post-description">All-in-one SEO platform for technical audits, rank tracking, keyword research, content optimization, and reporting</p> </header> <article> <p>An all-in-one SEO platform that consolidates technical SEO, rank tracking, keyword research, competitor analysis, and reporting into a single product. The system is built around real data sources (Google APIs, SERP providers, crawled site data, imports) and a background job architecture for long-running SEO workflows.</p> <h2 id="problem-it-solved">Problem it solved</h2> <ul> <li>SEO work is usually split across multiple tools (crawler, rank tracker, GSC/GA dashboards, spreadsheets, exports).</li> <li>Agencies/teams need repeatable workflows and historical tracking without relying on expensive all-in-one subscriptions for every workflow.</li> <li>Long-running tasks (crawls, syncs, checks) need reliable execution, retries, and progress visibility.</li> <li>Data from different tools/formats must be normalized into one usable system.</li> </ul> <h2 id="core-capabilities">Core capabilities</h2> <ul> <li> <strong>Project-based SEO workspace</strong> (one project per domain/site)</li> <li> <strong>Technical Site Audit</strong> (crawler + issue detection + scoring + history)</li> <li> <strong>Position Tracking</strong> (daily keyword rankings, competitors, SERP features, visibility trends)</li> <li> <strong>Page Speed / Core Web Vitals</strong> (PageSpeed Insights + Lighthouse metrics)</li> <li> <strong>Search Console &amp; GA4 integrations</strong> (traffic/query/page/performance insights)</li> <li> <strong>Backlink analytics &amp; gap analysis</strong> (imports + link checks + comparisons)</li> <li> <strong>Keyword research suite</strong> (keyword ideas, overview, clustering/lists, gap analysis)</li> <li> <strong>Content tools</strong> (topic research, SEO briefs, content optimizer, on-page checks)</li> <li><strong>Reporting / exports / imports</strong></li> <li> <strong>Operations dashboards</strong> (jobs, errors, settings/system health)</li> </ul> <h2 id="in-depth-implementation">In-depth implementation</h2> <h3 id="1-application-architecture-nextjs-full-stack--worker">1) Application architecture (Next.js full-stack + worker)</h3> <ul> <li>Built with <strong>Next.js App Router</strong> (server-rendered UI) and TypeScript.</li> <li>Feature modules organized by domain (<code class="language-plaintext highlighter-rouge">site-audit</code>, <code class="language-plaintext highlighter-rouge">position-tracking</code>, <code class="language-plaintext highlighter-rouge">search-console</code>, etc.) with: <ul> <li>service layer (DB/business logic)</li> <li>server actions (mutations)</li> <li>UI components</li> <li>job specs/handlers where async work is needed</li> </ul> </li> <li>Used a <strong>shared SQL database</strong> (SQLite/libSQL via Drizzle ORM; Turso-compatible) as the source of truth for both web app and worker.</li> <li>Added a separate <strong>Node worker</strong> process for long-running jobs (crawl, sync, checks) with polling, heartbeats, retries, and recovery.</li> </ul> <h3 id="2-background-jobs-and-scheduling">2) Background jobs and scheduling</h3> <ul> <li>Implemented a DB-backed job queue (<code class="language-plaintext highlighter-rouge">jobs</code> table) with atomic claiming and status tracking.</li> <li>Worker runtime supports: <ul> <li>job handlers by type</li> <li>retries/backoff</li> <li>heartbeats and orphan recovery</li> <li>scheduler ticks for recurring tasks</li> </ul> </li> <li>Added cron-route execution paths for short jobs in hosted environments (Vercel Cron) while keeping the same core job logic.</li> <li>Built operational visibility pages: <ul> <li>Jobs queue/history</li> <li>Error log</li> <li>system health/status checks</li> </ul> </li> </ul> <h3 id="3-site-audit-crawler-and-analysis-engine">3) Site Audit crawler and analysis engine</h3> <ul> <li>Built a custom crawler (BFS-style) with: <ul> <li>robots.txt and sitemap handling</li> <li>redirect chain capture</li> <li>URL normalization/deduping</li> <li>metadata/content extraction (headings, links, canonicals, etc.)</li> <li>throttling/rate limiting and SSRF-safe network guards</li> </ul> </li> <li>Stored crawl pages/links/assets and audit findings in normalized tables.</li> <li>Implemented a rule-based audit engine (95 checks across crawlability/content/links/performance/security/markup/i18n/AI-search readiness).</li> <li>Generated issue reports with severity grouping, affected URLs, and “points to gain” prioritization.</li> <li>Added audit comparison/history and retention/pruning to control storage growth.</li> </ul> <h3 id="4-position-tracking-serp-data-pipeline">4) Position tracking (SERP data pipeline)</h3> <ul> <li>Built daily keyword rank tracking per project/country/device with historical snapshots.</li> <li>Implemented provider abstraction/chain for SERP sources (HasData/Serper/Bing fallback strategy) with health/failure handling.</li> <li>Stored SERP pages/snapshots and normalized ranking rows for: <ul> <li>position changes</li> <li>visibility / top-3 / top-10 metrics</li> <li>competitor comparisons and share-of-voice</li> <li>SERP feature detection</li> </ul> </li> <li>Added keyword-level history pages and export/sync tooling (including Google Sheets sync workflows).</li> </ul> <h3 id="5-google-integrations-search-console--ga4--pagespeed">5) Google integrations (Search Console / GA4 / PageSpeed)</h3> <ul> <li> <strong>Search Console</strong> <ul> <li>OAuth connection flow (token storage + refresh handling)</li> <li>property sync and query/page/country/device dimension storage</li> <li>inspection/index-status workflows</li> </ul> </li> <li> <strong>GA4</strong> <ul> <li>organic traffic/session/engagement landing-page reporting</li> <li>merge/join logic with Search Console page data for richer insights</li> </ul> </li> <li> <strong>PageSpeed Insights</strong> <ul> <li>Lighthouse and Core Web Vitals collection (mobile/desktop)</li> <li>history and recommendation/opportunity surfacing</li> </ul> </li> </ul> <h3 id="6-keywordcontent-research-workflows">6) Keyword/content research workflows</h3> <ul> <li>Built keyword research features on top of multiple data sources: <ul> <li>autocomplete expansion (topic/question clustering)</li> <li>stored SERP-derived insights</li> <li>keyword difficulty/volume enrichment (where available) and imports</li> </ul> </li> <li>Implemented keyword lists, clustering, and gap analysis across domains.</li> <li>Added content workflows: <ul> <li>topic research</li> <li>SEO brief generation (SERP/page analysis inputs)</li> <li>content optimizer scoring/checks</li> <li>on-page SEO checker combining audit + page/brief context</li> </ul> </li> </ul> <h3 id="7-data-model-imports-and-reporting">7) Data model, imports, and reporting</h3> <ul> <li>Designed a normalized relational schema for projects, audits, crawl data, rankings, SERP snapshots, backlinks, keywords, content artifacts, jobs, and errors.</li> <li>Built import pipelines for CSV/XLSX (tool exports) with column mapping/normalization.</li> <li>Added exports (CSV/Excel/PDF/printable reports) for audits, rankings, backlinks, and project reports.</li> <li>Used server-side rendering + streamed UI sections for data-heavy dashboards.</li> </ul> <h2 id="tech-stack">Tech stack</h2> <ul> <li> <strong>Frontend:</strong> Next.js, React, TypeScript, Tailwind CSS, Radix UI, Recharts</li> <li> <strong>Backend:</strong> Next.js Server Actions / Route Handlers, Node.js worker</li> <li> <strong>Database:</strong> Drizzle ORM + SQLite/libSQL (Turso-compatible)</li> <li> <strong>Jobs/Infra:</strong> DB-backed queue, cron routes, Docker/Vercel deployment setup</li> <li> <strong>Data sources/APIs:</strong> Google Search Console, GA4, PageSpeed Insights, SERP providers (HasData/Serper), Bing/OpenPageRank/other free sources</li> <li> <strong>Parsing/Crawling:</strong> undici/cheerio/XML parsing/custom crawler utilities</li> </ul> <h2 id="engineering-highlights">Engineering highlights</h2> <ul> <li>Real background-job system (not just synchronous API calls) for SEO workloads.</li> <li>Modular domain architecture across many SEO tools with shared infrastructure.</li> <li>Strong focus on data provenance and “honest metrics” (no fake/mock values).</li> <li>Crawler + audit + rank-tracking pipelines designed for scale, retries, and observability.</li> </ul> </article> </div> </div> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Sahil Shaikh, Software Engineer.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-bookshelf",
+          title: "bookshelf",
+          description: "Books I have read, am reading, or plan to read.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/books/";
+          },
+        },{id: "post-patience-is-the-key-we-must-master",
+        
+          title: 'Patience is the key we must master! <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/patience-is-the-key-we-must-master-9684c31ac714?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-git-commands-you-should-absolutely-know-about",
+        
+          title: 'Git Commands You Should Absolutely Know About! <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/git-commands-you-should-absolutely-know-about-7e1c4bb8293d?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-best-mcps-for-opencode-cli",
+        
+          title: 'Best MCPs for Opencode Cli <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/best-mcps-for-opencode-cli-e890ebe8b64a?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-my-experience-with-neovim-and-shortcuts",
+        
+          title: 'My Experience with NeoVim and shortcuts <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/my-experience-with-neovim-and-shortcuts-6899bff4acab?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "post-what-is-caching",
+        
+          title: 'What is caching? <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@sahils0/what-is-caching-36d36c650a1c?source=rss-a44d80383b6e------2", "_blank");
+          
+        },
+      },{id: "books-the-silent-patient",
+          title: 'The Silent Patient',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-silent-patient/";
+            },},{id: "books-verity",
+          title: 'Verity',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/verity/";
+            },},{id: "books-atomic-habits-an-easy-amp-proven-way-to-build-good-habits-amp-break-bad-ones",
+          title: 'Atomic Habits: An Easy &amp;amp; Proven Way to Build Good Habits &amp;amp; Break...',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/atomic-habits/";
+            },},{id: "books-how-to-make-money-with-breakout-trading",
+          title: 'How to Make Money With Breakout Trading',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/breakout-trading/";
+            },},{id: "books-the-subtle-art-of-intraday-trading",
+          title: 'The Subtle Art of Intraday Trading',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/intraday-trading/";
+            },},{id: "books-how-to-train-your-mind-exploring-the-productivity-benefits-of-meditation",
+          title: 'How to Train Your Mind: Exploring the Productivity Benefits of Meditation',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/how-to-train-your-mind/";
+            },},{id: "books-how-to-win-friends-amp-influence-people",
+          title: 'How to Win Friends &amp;amp; Influence People',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/how-to-win-friends-and-influence-people/";
+            },},{id: "books-thinking-fast-and-slow",
+          title: 'Thinking, Fast and Slow',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/thinking-fast-and-slow/";
+            },},{id: "books-dark-matter",
+          title: 'Dark Matter',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/dark-matter/";
+            },},{id: "books-his-amp-hers",
+          title: 'His &amp;amp; Hers',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/his-and-hers/";
+            },},{id: "books-rich-dad-poor-dad",
+          title: 'Rich Dad Poor Dad',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/rich-dad-poor-dad/";
+            },},{id: "books-the-secret",
+          title: 'The Secret',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-secret/";
+            },},{id: "books-the-subtle-art-of-not-giving-a-f-ck",
+          title: 'The Subtle Art of Not Giving a F*ck',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-subtle-art-of-not-giving-a-fck/";
+            },},{id: "books-all-systems-red-the-murderbot-diaries-1",
+          title: 'All Systems Red (The Murderbot Diaries, #1)',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/all-systems-red/";
+            },},{id: "books-the-power-of-patience-how-this-old-fashioned-virtue-can-improve-your-life",
+          title: 'The Power of Patience: How This Old-Fashioned Virtue Can Improve Your Life',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-power-of-patience/";
+            },},{id: "projects-call-audio-editor",
+          title: 'Call Audio Editor',
+          description: "Desktop-style waveform audio editor for call recordings with timestamp-safe edits, fast exports, and QA tracking",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/call-audio-editor/";
+            },},{id: "projects-call-monitor-ai",
+          title: 'Call Monitor AI',
+          description: "Desktop call QA platform for transcription, compliance scoring, analytics, and transcript-synced audio editing",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/call-monitor-ai/";
+            },},{id: "projects-candidate-sourcing-amp-outreach-platform",
+          title: 'Candidate Sourcing &amp;amp; Outreach Platform',
+          description: "Desktop recruiting platform for discovering medical candidates, verifying contacts, and running outreach workflows",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/candidate-sourcing-platform/";
+            },},{id: "projects-collabpad",
+          title: 'CollabPad',
+          description: "Real-time collaborative code editor with CRDT sync, live cursors, role-based access, and persistent rooms",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/collabpad/";
+            },},{id: "projects-seo-platform",
+          title: 'SEO Platform',
+          description: "All-in-one SEO platform for technical audits, rank tracking, keyword research, content optimization, and reporting",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/seo-platform/";
+            },},{id: "projects-shockwake-log-swl",
+          title: 'Shockwake Log (swl)',
+          description: "C++17 real-time log anomaly detection tool that captures incident context, writes reports, and sends webhook alerts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/shockwake-log/";
+            },},{id: "projects-social-post-studio",
+          title: 'Social Post Studio',
+          description: "AI-powered social media design, scheduling, publishing, and engagement analytics platform",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/social-post-studio/";
+            },},{id: "projects-streampulse",
+          title: 'StreamPulse',
+          description: "Real-time URL and API health monitoring platform with async pipelines, time-series analytics, and live alerts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/streampulse/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/sahil_shaikh_cv.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%73%68%61%69%6B%68%73%61%68%69%6C%34%38%38%33@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/shaikhsahil1", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/sahils0", "_blank");
+        },
+      },{
+        id: 'social-medium',
+        title: 'Medium',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://medium.com/@sahils0", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/Shaikh_sahil1", "_blank");
+        },
+      },{
+        id: 'social-commudle',
+        title: 'Commudle',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.commudle.com/users/Sahils0", "_blank");
+        },
+      },{
+        id: 'social-luma',
+        title: 'Luma',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://luma.com/user/sahils", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
