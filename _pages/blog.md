@@ -76,11 +76,7 @@ pagination:
 <h3 class="card-title text-lowercase">{{ post.title }}</h3>
 <p class="card-text">{{ post.description }}</p>
 
-                    {% if post.external_source == blank %}
-                      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-                    {% else %}
-                      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-                    {% endif %}
+                    {% assign read_time = post.content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
                     {% assign year = post.date | date: "%Y" %}
 
                     <p class="post-meta">
@@ -111,11 +107,7 @@ pagination:
 
     {% for post in postlist %}
 
-    {% if post.external_source == blank %}
-      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-    {% else %}
-      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-    {% endif %}
+    {% assign read_time = post.content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
@@ -127,16 +119,17 @@ pagination:
 <div class="row">
           <div class="col-sm-9">
 {% endif %}
+        {% assign article_url = post.medium_url | default: post.redirect %}
         <h3>
-        {% if post.redirect == blank %}
+        {% if article_url == blank %}
           <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        {% elsif post.redirect contains '://' %}
-          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
+        {% elsif article_url contains '://' %}
+          <a class="post-title" href="{{ article_url }}" target="_blank" rel="noopener noreferrer">{{ post.title }}</a>
           <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         {% else %}
-          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ article_url | relative_url }}">{{ post.title }}</a>
         {% endif %}
       </h3>
       <p>{{ post.description }}</p>
@@ -147,6 +140,13 @@ pagination:
         &nbsp; &middot; &nbsp; {{ post.external_source }}
         {% endif %}
       </p>
+      {% if article_url contains '://' %}
+        <p class="medium-source">
+          <a class="btn btn-sm btn-outline-primary" href="{{ article_url }}" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-medium" aria-hidden="true"></i> Read on Medium
+          </a>
+        </p>
+      {% endif %}
       <p class="post-tags">
         <a href="{{ year | prepend: '/blog/' | relative_url }}">
           <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>

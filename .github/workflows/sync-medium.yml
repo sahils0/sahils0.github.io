@@ -1,0 +1,41 @@
+name: Sync Medium posts
+
+on:
+  # Pull new stories every Monday (after the weekly deploy) and commit them to _posts.
+  schedule:
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-medium
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Set up Python 🐍
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Sync stories into _posts 📝
+        run: python3 bin/sync_medium.py
+
+      - name: Commit changes 💾
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts
+          if git diff --cached --quiet; then
+            echo "No new or updated Medium stories."
+          else
+            git commit -m "chore: sync Medium posts"
+            git push
+          fi

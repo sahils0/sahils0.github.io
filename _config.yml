@@ -168,14 +168,13 @@ giscus:
 disqus_shortname: # put your disqus shortname (comments are currently disabled)
 # https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
-# External sources.
-# Medium stories are pulled from this RSS feed at build time. deploy.yml rebuilds
-# the site every Monday, so new stories show up automatically within a week.
-external_sources:
-  - name: Medium
-    rss_url: https://medium.com/feed/@sahils0
-    categories: [medium]
-    tags: [medium]
+# Medium stories are fetched by .github/workflows/sync-medium.yml and committed
+# to _posts, so the build only renders files that live in this repo.
+medium_sync:
+  name: Medium
+  rss_url: https://medium.com/feed/@sahils0
+  categories: [medium]
+  tags: [medium]
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -299,6 +298,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
 
 sass:
   style: compressed
