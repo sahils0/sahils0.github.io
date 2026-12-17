@@ -1,1 +1,328 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"> <html><body> <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/1*Y1jd4KNT0ut7Si5p-1OubA.png"></figure> <p>If you’ve been coding for a few months, you’ve probably heard people casually say “just cache it” like it’s obvious. It’s not obvious when you’re new — so let’s break it down in simple terms.</p> <h3>What caching actually is</h3> <p>Caching means storing the result of something once, so you don’t have to redo that work every single time someone asks for it.</p> <p>Think about it like this: imagine your friend keeps asking you what 47 x 83 is. The first time, you sit down and actually calculate it. But instead of doing the math again every time they ask, you just remember the answer and repeat it back instantly. That’s caching. You did the hard work once, saved the answer somewhere quick to access, and reused it.</p> <p>In software, “the hard work” is usually something like:</p> <ul> <li>Querying a database</li> <li>Calling a slow API</li> <li>Running a complex calculation</li> <li>Fetching a file from a far-away server</li> </ul> <p>Instead of doing that expensive thing every single time, you save the result somewhere fast (like memory) and just hand that back next time it’s needed.</p> <h3>Why it matters</h3> <p>Without caching, every request repeats all the expensive work from scratch, even if the answer hasn’t changed. That leads to three problems:</p> <ul> <li> <strong>It’s slow.</strong> Database queries and network calls take time. Doing them repeatedly for the same data wastes time.</li> <li> <strong>It’s expensive.</strong> Some things cost real money per call (like some external APIs). Repeating unnecessary calls burns money.</li> <li> <strong>It doesn’t scale.</strong> If 10,000 people ask for the same piece of data at once, and you fetch it fresh every time, your server or database can get overwhelmed. This is often what actually crashes apps during busy traffic, not the app logic itself.</li> </ul> <p>Caching fixes all three by simply not repeating work that’s already been done.</p> <h3>Where caching happens (you’re already using it)</h3> <p>Caching isn’t one single tool — it happens at many levels, often without you noticing:</p> <ul> <li> <strong>Your browser</strong> remembers images, fonts, and files from websites you’ve visited, so pages load faster the second time.</li> <li> <strong>CDNs</strong> (used by big websites) store copies of files closer to users around the world, so they don’t have to travel all the way back to the original server.</li> <li> <strong>Databases</strong> automatically keep frequently used data in memory, so repeated queries can be faster.</li> <li> <strong>Applications</strong> often use tools like Redis to store commonly requested data in memory instead of hitting the database every time.</li> <li> <strong>Your own code</strong> can even cache small things temporarily using nothing more than a variable that holds onto a value instead of recalculating it.</li> </ul> <p>You’ll likely deal with several of these layers at once as you grow as a developer, even if you don’t build most of them yourself early on.</p> <h3>knowing when to “forget” the cache</h3> <p>Here’s the catch. Once you save something in a cache, at some point the real data might change. If you don’t update or clear the cached version, people will see old, incorrect data.</p> <p>This is called a “stale cache,” and it’s one of the most common bugs in real systems. Everything looks fine in the database, but users are still seeing old information because the cache wasn’t updated.</p> <p>There are a few common ways developers deal with this:</p> <p><strong>1. Expire it after some time</strong> You tell the cache, “only keep this for 5 minutes, then throw it away.” After that, the next request goes and gets a fresh version. This is simple and usually the safest default when you’re unsure what to do.</p> <p><strong>2. Manually clear it when data changes</strong> Whenever the real data gets updated, you also tell the cache to forget the old version immediately. This keeps things more accurate, but it’s easy to forget to do this in every single place your data could change, which causes bugs.</p> <p><strong>3. Update the cache at the same time as the real data</strong> Instead of clearing the cache and waiting for it to refill later, you update both the real data and the cached version together, so nothing is ever out of date in the first place. This is more advanced, and usually something you’ll grow into later.</p> <p>As a beginner, the key idea to remember is simple: <strong>caches can go stale, and that’s the main risk you’re trading for speed.</strong></p> <h3>A common mistake to avoid</h3> <p>New developers sometimes cache too early, before knowing if something is even slow. A good habit is to only add caching once you notice something is actually slow, expensive, or heavily requested — not just because it sounds like a “best practice.” Caching adds complexity, so it should solve a real problem, not be added just in case.</p> <p>Also, always think about what happens if the cache disappears or fails. Your app should still work, just maybe a bit slower — it shouldn’t completely break. A cache is meant to be a shortcut, not something your app can’t survive without.</p> <h3>The simple takeaway</h3> <p>Caching means saving the answer to something so you don’t have to do the expensive work again next time. It makes apps faster, cheaper to run, and able to handle more users at once. The tradeoff is that cached data can become outdated, so you always need a plan for how and when to refresh it.</p> <p>That’s really the whole idea. Everything else you’ll learn about caching later — different tools, more advanced strategies — is just refining this same basic concept.</p> <p><img src="https://medium.com/_/stat?event=post.clientViewed&amp;referrerSource=full_rss&amp;postId=36d36c650a1c" width="1" height="1" alt=""></p> </body></html>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="msvalidate.01" content="D8749F3271E95AA583D320F5A4742279"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> What is caching? | Sahil Shaikh </title> <meta name="author" content="Sahil Shaikh"> <meta name="description" content="If you’ve been coding for a few months, you’ve probably heard people casually say “just cache it” like it’s obvious. It’s not obvious when you’re new — so let’s break it down in simple terms."> <meta name="keywords" content="Sahil Shaikh, software engineer, full stack developer, backend engineer, Node.js, React, React Native, PHP, CRM, real-time applications"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%92%BB&lt;/text&gt;&lt;/svg&gt;"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=62a86cecabcb28e3fc4e3aef0be20850"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://sahils0.github.io/blog/2026/what-is-caching/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Sahil Shaikh </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/books/">bookshelf </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">What is caching?</h1> <p class="post-meta"> Created on July 29, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/medium"> <i class="fa-solid fa-hashtag fa-sm"></i> medium</a>   ·   <a href="/blog/category/medium"> <i class="fa-solid fa-tag fa-sm"></i> medium</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p class="medium-source"><a class="btn btn-sm btn-outline-primary" href="https://medium.com/@sahils0/what-is-caching-36d36c650a1c" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-medium" aria-hidden="true"></i> Read the original on Medium</a></p> <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/1*Y1jd4KNT0ut7Si5p-1OubA.png"></figure> <p>If you’ve been coding for a few months, you’ve probably heard people casually say “just cache it” like it’s obvious. It’s not obvious when you’re new — so let’s break it down in simple terms.</p> <h3>What caching actually is</h3> <p>Caching means storing the result of something once, so you don’t have to redo that work every single time someone asks for it.</p> <p>Think about it like this: imagine your friend keeps asking you what 47 x 83 is. The first time, you sit down and actually calculate it. But instead of doing the math again every time they ask, you just remember the answer and repeat it back instantly. That’s caching. You did the hard work once, saved the answer somewhere quick to access, and reused it.</p> <p>In software, “the hard work” is usually something like:</p> <ul> <li>Querying a database</li> <li>Calling a slow API</li> <li>Running a complex calculation</li> <li>Fetching a file from a far-away server</li> </ul> <p>Instead of doing that expensive thing every single time, you save the result somewhere fast (like memory) and just hand that back next time it’s needed.</p> <h3>Why it matters</h3> <p>Without caching, every request repeats all the expensive work from scratch, even if the answer hasn’t changed. That leads to three problems:</p> <ul> <li> <strong>It’s slow.</strong> Database queries and network calls take time. Doing them repeatedly for the same data wastes time.</li> <li> <strong>It’s expensive.</strong> Some things cost real money per call (like some external APIs). Repeating unnecessary calls burns money.</li> <li> <strong>It doesn’t scale.</strong> If 10,000 people ask for the same piece of data at once, and you fetch it fresh every time, your server or database can get overwhelmed. This is often what actually crashes apps during busy traffic, not the app logic itself.</li> </ul> <p>Caching fixes all three by simply not repeating work that’s already been done.</p> <h3>Where caching happens (you’re already using it)</h3> <p>Caching isn’t one single tool — it happens at many levels, often without you noticing:</p> <ul> <li> <strong>Your browser</strong> remembers images, fonts, and files from websites you’ve visited, so pages load faster the second time.</li> <li> <strong>CDNs</strong> (used by big websites) store copies of files closer to users around the world, so they don’t have to travel all the way back to the original server.</li> <li> <strong>Databases</strong> automatically keep frequently used data in memory, so repeated queries can be faster.</li> <li> <strong>Applications</strong> often use tools like Redis to store commonly requested data in memory instead of hitting the database every time.</li> <li> <strong>Your own code</strong> can even cache small things temporarily using nothing more than a variable that holds onto a value instead of recalculating it.</li> </ul> <p>You’ll likely deal with several of these layers at once as you grow as a developer, even if you don’t build most of them yourself early on.</p> <h3>knowing when to “forget” the cache</h3> <p>Here’s the catch. Once you save something in a cache, at some point the real data might change. If you don’t update or clear the cached version, people will see old, incorrect data.</p> <p>This is called a “stale cache,” and it’s one of the most common bugs in real systems. Everything looks fine in the database, but users are still seeing old information because the cache wasn’t updated.</p> <p>There are a few common ways developers deal with this:</p> <p><strong>1. Expire it after some time</strong> You tell the cache, “only keep this for 5 minutes, then throw it away.” After that, the next request goes and gets a fresh version. This is simple and usually the safest default when you’re unsure what to do.</p> <p><strong>2. Manually clear it when data changes</strong> Whenever the real data gets updated, you also tell the cache to forget the old version immediately. This keeps things more accurate, but it’s easy to forget to do this in every single place your data could change, which causes bugs.</p> <p><strong>3. Update the cache at the same time as the real data</strong> Instead of clearing the cache and waiting for it to refill later, you update both the real data and the cached version together, so nothing is ever out of date in the first place. This is more advanced, and usually something you’ll grow into later.</p> <p>As a beginner, the key idea to remember is simple: <strong>caches can go stale, and that’s the main risk you’re trading for speed.</strong></p> <h3>A common mistake to avoid</h3> <p>New developers sometimes cache too early, before knowing if something is even slow. A good habit is to only add caching once you notice something is actually slow, expensive, or heavily requested — not just because it sounds like a “best practice.” Caching adds complexity, so it should solve a real problem, not be added just in case.</p> <p>Also, always think about what happens if the cache disappears or fails. Your app should still work, just maybe a bit slower — it shouldn’t completely break. A cache is meant to be a shortcut, not something your app can’t survive without.</p> <h3>The simple takeaway</h3> <p>Caching means saving the answer to something so you don’t have to do the expensive work again next time. It makes apps faster, cheaper to run, and able to handle more users at once. The tradeoff is that cached data can become outdated, so you always need a plan for how and when to refresh it.</p> <p>That’s really the whole idea. Everything else you’ll learn about caching later — different tools, more advanced strategies — is just refining this same basic concept.</p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/patience-is-the-key-we-must-master/">Patience is the key we must master!</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/git-commands-you-should-absolutely-know-about/">Git Commands You Should Absolutely Know About!</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/best-mcps-for-opencode-cli/">Best MCPs for Opencode Cli</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/my-experience-with-neovim-and-shortcuts/">My Experience with NeoVim and shortcuts</a> </li> </ul> </div> </div> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "A growing collection of your cool projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Sahil Shaikh, Software Engineer.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-bookshelf",
+          title: "bookshelf",
+          description: "Books I have read, am reading, or plan to read.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/books/";
+          },
+        },{id: "post-patience-is-the-key-we-must-master",
+        
+          title: "Patience is the key we must master!",
+        
+        description: "I bought an aloe plant a year ago for its medicinal uses but now it’s teaching me to live life in a certain way now.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/patience-is-the-key-we-must-master/";
+          
+        },
+      },{id: "post-git-commands-you-should-absolutely-know-about",
+        
+          title: "Git Commands You Should Absolutely Know About!",
+        
+        description: "I created a GitHub account years ago but only properly started using it when I started my work life, and that is when I really understood the power of Git as a whole.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/git-commands-you-should-absolutely-know-about/";
+          
+        },
+      },{id: "post-best-mcps-for-opencode-cli",
+        
+          title: "Best MCPs for Opencode Cli",
+        
+        description: "The landscape of software engineering has shifted dramatically with the rise of terminal-based, agentic coding tools. Developers are increasingly abandoning heavy IDE extensions in favor of lightweight CLI workflows that offer raw speed, deep terminal access, and direct…",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/best-mcps-for-opencode-cli/";
+          
+        },
+      },{id: "post-my-experience-with-neovim-and-shortcuts",
+        
+          title: "My Experience with NeoVim and shortcuts",
+        
+        description: "I joined GitHub in January 2022 and have been using VS Code ever since, right up to today (July 2026). For the past year, I’ve been a little obsessed with mastering VS Code’s best shortcuts to enhance my overall development experience — and honestly, it’s paid off. Quick search…",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/my-experience-with-neovim-and-shortcuts/";
+          
+        },
+      },{id: "post-what-is-caching",
+        
+          title: "What is caching?",
+        
+        description: "If you’ve been coding for a few months, you’ve probably heard people casually say “just cache it” like it’s obvious. It’s not obvious when you’re new — so let’s break it down in simple terms.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/what-is-caching/";
+          
+        },
+      },{id: "books-the-silent-patient",
+          title: 'The Silent Patient',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-silent-patient/";
+            },},{id: "books-verity",
+          title: 'Verity',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/verity/";
+            },},{id: "books-atomic-habits-an-easy-amp-proven-way-to-build-good-habits-amp-break-bad-ones",
+          title: 'Atomic Habits: An Easy &amp;amp; Proven Way to Build Good Habits &amp;amp; Break...',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/atomic-habits/";
+            },},{id: "books-how-to-make-money-with-breakout-trading",
+          title: 'How to Make Money With Breakout Trading',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/breakout-trading/";
+            },},{id: "books-the-subtle-art-of-intraday-trading",
+          title: 'The Subtle Art of Intraday Trading',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/intraday-trading/";
+            },},{id: "books-how-to-train-your-mind-exploring-the-productivity-benefits-of-meditation",
+          title: 'How to Train Your Mind: Exploring the Productivity Benefits of Meditation',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/how-to-train-your-mind/";
+            },},{id: "books-how-to-win-friends-amp-influence-people",
+          title: 'How to Win Friends &amp;amp; Influence People',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/how-to-win-friends-and-influence-people/";
+            },},{id: "books-thinking-fast-and-slow",
+          title: 'Thinking, Fast and Slow',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/thinking-fast-and-slow/";
+            },},{id: "books-dark-matter",
+          title: 'Dark Matter',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/dark-matter/";
+            },},{id: "books-his-amp-hers",
+          title: 'His &amp;amp; Hers',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/his-and-hers/";
+            },},{id: "books-rich-dad-poor-dad",
+          title: 'Rich Dad Poor Dad',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/rich-dad-poor-dad/";
+            },},{id: "books-the-secret",
+          title: 'The Secret',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-secret/";
+            },},{id: "books-the-subtle-art-of-not-giving-a-f-ck",
+          title: 'The Subtle Art of Not Giving a F*ck',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-subtle-art-of-not-giving-a-fck/";
+            },},{id: "books-all-systems-red-the-murderbot-diaries-1",
+          title: 'All Systems Red (The Murderbot Diaries, #1)',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/all-systems-red/";
+            },},{id: "books-the-power-of-patience-how-this-old-fashioned-virtue-can-improve-your-life",
+          title: 'The Power of Patience: How This Old-Fashioned Virtue Can Improve Your Life',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the-power-of-patience/";
+            },},{id: "projects-call-audio-editor",
+          title: 'Call Audio Editor',
+          description: "Desktop-style waveform audio editor for call recordings with timestamp-safe edits, fast exports, and QA tracking",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/call-audio-editor/";
+            },},{id: "projects-call-monitor-ai",
+          title: 'Call Monitor AI',
+          description: "Desktop call QA platform for transcription, compliance scoring, analytics, and transcript-synced audio editing",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/call-monitor-ai/";
+            },},{id: "projects-candidate-sourcing-amp-outreach-platform",
+          title: 'Candidate Sourcing &amp;amp; Outreach Platform',
+          description: "Desktop recruiting platform for discovering medical candidates, verifying contacts, and running outreach workflows",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/candidate-sourcing-platform/";
+            },},{id: "projects-collabpad",
+          title: 'CollabPad',
+          description: "Real-time collaborative code editor with CRDT sync, live cursors, role-based access, and persistent rooms",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/collabpad/";
+            },},{id: "projects-seo-platform",
+          title: 'SEO Platform',
+          description: "All-in-one SEO platform for technical audits, rank tracking, keyword research, content optimization, and reporting",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/seo-platform/";
+            },},{id: "projects-shockwake-log-swl",
+          title: 'Shockwake Log (swl)',
+          description: "C++17 real-time log anomaly detection tool that captures incident context, writes reports, and sends webhook alerts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/shockwake-log/";
+            },},{id: "projects-social-post-studio",
+          title: 'Social Post Studio',
+          description: "AI-powered social media design, scheduling, publishing, and engagement analytics platform",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/social-post-studio/";
+            },},{id: "projects-streampulse",
+          title: 'StreamPulse',
+          description: "Real-time URL and API health monitoring platform with async pipelines, time-series analytics, and live alerts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/streampulse/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/sahil_shaikh_cv.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%73%68%61%69%6B%68%73%61%68%69%6C%34%38%38%33@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/shaikhsahil1", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/sahils0", "_blank");
+        },
+      },{
+        id: 'social-medium',
+        title: 'Medium',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://medium.com/@sahils0", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/Shaikh_sahil1", "_blank");
+        },
+      },{
+        id: 'social-commudle',
+        title: 'Commudle',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.commudle.com/users/Sahils0", "_blank");
+        },
+      },{
+        id: 'social-luma',
+        title: 'Luma',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://luma.com/user/sahils", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
